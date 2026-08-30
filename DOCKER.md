@@ -31,8 +31,6 @@ Fill in at least:
 - `JWT_SECRET`
 - `GEMINI_API_KEY`
 
-If your PostgreSQL server requires a custom CA certificate, keep `ca.pem` at the repository root. Docker Compose mounts it into the container at `/app/certs/ca.pem`, Nest uses it automatically, and Node also trusts it via `NODE_EXTRA_CA_CERTS`.
-
 ## Run with Docker Compose
 
 From the repository root:
@@ -62,7 +60,6 @@ docker compose down
 ## Notes
 
 - No database container is included. The app expects an external PostgreSQL instance.
-- In production, set `COOKIE_SECURE=true` when serving over HTTPS.
+- Cookies are automatically marked secure in production (when `NODE_ENV=production`).
 - If your external database requires SSL, keep that in `DATABASE_URL` (for example `?sslmode=require`).
-- If a custom CA is mounted at `PG_SSL_CA_PATH` (default `/app/certs/ca.pem` in Compose), Nest will use that certificate and enable full certificate verification.
 - The runtime image serves the built frontend using `FRONTEND_DIST_DIR=/app/frontend-dist`.

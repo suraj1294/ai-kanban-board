@@ -11,8 +11,10 @@ export function getAuthCookieName(configService: ConfigService): string {
 export function buildAuthCookieOptions(
   configService: ConfigService,
 ): CookieOptions {
-  const secure =
-    (configService.get<string>('COOKIE_SECURE') || '').toLowerCase() === 'true';
+  const secure = resolveCookieSecure(
+    configService.get<string>('COOKIE_SECURE'),
+    configService.get<string>('NODE_ENV'),
+  );
   const sameSite = (configService.get<string>('COOKIE_SAME_SITE') ||
     DEFAULT_COOKIE_SAME_SITE) as NonNullable<CookieOptions['sameSite']>;
   const maxAge = parseCookieMaxAge(configService.get<string>('JWT_EXPIRES_IN'));
@@ -80,6 +82,15 @@ export function parseCookieHeader(
       acc[key] = value;
       return acc;
     }, {});
+}
+
+function resolveCookieSecure(cookieSecure?: string, nodeEnv?: string): boolean {
+  const override = cookieSecure?.trim().toLowerCase();
+
+  if (override === 'true') return true;
+  if (override === 'false') return false;
+
+  return nodeEnv === 'production';
 }
 
 function parseCookieMaxAge(expiresIn?: string): number | undefined {

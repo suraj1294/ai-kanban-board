@@ -90,6 +90,8 @@ An intelligent, real-time kanban board application powered by AI. This project c
    # Authentication
    JWT_SECRET=your-strong-secret-key
    JWT_EXPIRES_IN=7d
+   COOKIE_NAME=kanban_token
+   COOKIE_SAME_SITE=lax
    
    # AI Provider
    GEMINI_API_KEY=your-gemini-api-key
@@ -257,7 +259,6 @@ DATABASE_URL=postgresql://...
 JWT_SECRET=your-secret-key
 JWT_EXPIRES_IN=7d
 COOKIE_NAME=kanban_token
-COOKIE_SECURE=false
 COOKIE_SAME_SITE=lax
 
 # Client

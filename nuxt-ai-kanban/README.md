@@ -123,7 +123,6 @@ JWT_EXPIRES_IN=7d
 COOKIE_NAME=kanban_token
 COOKIE_SECURE=false
 COOKIE_SAME_SITE=lax
-COOKIE_DOMAIN=
 AI_PROVIDER=gemini
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-2.0-flash
@@ -133,8 +132,6 @@ ZAI_BASE_URL=https://api.z.ai/api/paas/v4
 ZAI_THINKING_TYPE=disabled
 ZAI_TEMPERATURE=0.6
 ZAI_MAX_TOKENS=4096
-PG_SSL_CA_PATH=
-NODE_EXTRA_CA_CERTS=
 REALTIME_PORT=3001
 NUXT_PUBLIC_REALTIME_URL=http://localhost:3001
 ```
@@ -144,15 +141,13 @@ Notes:
 - `DATABASE_URL` should point at a database initialized with `../backend/src/db/schema.sql`.
 - Nuxt runtime config can be overridden with `NUXT_DATABASE_URL` in production/container environments. `docker-compose.nuxt.yml` sets both `DATABASE_URL` and `NUXT_DATABASE_URL` to avoid build-time/runtime config surprises. Auth and cookie settings similarly support both plain env names and `NUXT_*` runtime override names, for example `JWT_SECRET` / `NUXT_JWT_SECRET`.
 - Set a strong `JWT_SECRET` in every deployed environment.
-- `COOKIE_SECURE` can be omitted in production; the app defaults secure cookies based on `NODE_ENV === "production"` unless explicitly overridden.
-- Use `COOKIE_DOMAIN` only when sharing the auth cookie across subdomains.
+- Cookies are automatically marked secure in production (when `NODE_ENV === "production"`).
 - `AI_PROVIDER` selects the server-side AI provider. Supported values are `gemini`, `zai`, and `z.ai`; default is `gemini`.
 - `GEMINI_API_KEY` and `ZAI_API_KEY` are server-only. Never expose them in public runtime config or client code.
 - For Z.ai, `ZAI_BASE_URL` defaults to `https://api.z.ai/api/paas/v4`, `ZAI_MODEL` defaults to `glm-4.5`, `ZAI_THINKING_TYPE` defaults to `disabled`, `ZAI_TEMPERATURE` defaults to `0.6`, and `ZAI_MAX_TOKENS` defaults to `4096`. The sprint summary modal uses provider streaming when calling `/api/boards/:boardId/ai/summary/stream` and renders a chat-style Markdown response progressively.
 - In production/container runtime, AI settings can also be overridden with `NUXT_AI_PROVIDER`, `NUXT_GEMINI_API_KEY`, `NUXT_GEMINI_MODEL`, and matching `NUXT_ZAI_*` names. `docker-compose.nuxt.yml` passes both plain and `NUXT_*` names for AI settings.
 - `REALTIME_PORT` controls the dedicated Socket.IO server port. Expose this port anywhere realtime sync is expected.
 - `NUXT_PUBLIC_REALTIME_URL` is client-visible and should point at the public websocket origin, for example `https://realtime.example.com` or `http://localhost:3001` in local Docker.
-- `PG_SSL_CA_PATH` is optional. If it points to an existing CA file, the Nuxt PostgreSQL pool uses that CA with `rejectUnauthorized: true` and strips `sslmode` from the URL, matching the Nest Docker behavior. Without a CA file, production falls back to `{ rejectUnauthorized: false }` for managed Postgres providers that require SSL.
 
 ## Production build and deploy
 
@@ -193,7 +188,6 @@ docker run --rm \
   -e DATABASE_URL="postgresql://user:password@host.docker.internal:5432/ai_kanban" \
   -e NUXT_DATABASE_URL="postgresql://user:password@host.docker.internal:5432/ai_kanban" \
   -e JWT_SECRET="replace-with-a-long-random-secret" \
-  -e COOKIE_SECURE=false \
   -e NUXT_PUBLIC_REALTIME_URL="http://localhost:3001" \
   ai-kanban-board-nuxt:latest
 ```
@@ -208,21 +202,6 @@ The compose file expects `DATABASE_URL` and `JWT_SECRET` in your shell environme
 
 - `3000` — Nuxt web/API server
 - `3001` — Socket.IO realtime server
-
-For CA-based Postgres SSL, mount the CA file and set `PG_SSL_CA_PATH`, for example:
-
-```bash
-docker run --rm \
-  -p 3000:3000 \
-  -p 3001:3001 \
-  -v "$PWD/ca.pem:/app/certs/ca.pem:ro" \
-  -e PG_SSL_CA_PATH="/app/certs/ca.pem" \
-  -e NODE_EXTRA_CA_CERTS="/app/certs/ca.pem" \
-  -e DATABASE_URL="postgresql://user:password@host:5432/ai_kanban?sslmode=require" \
-  -e NUXT_DATABASE_URL="postgresql://user:password@host:5432/ai_kanban?sslmode=require" \
-  -e JWT_SECRET="replace-with-a-long-random-secret" \
-  ai-kanban-board-nuxt:latest
-```
 
 Deployment checklist:
 
