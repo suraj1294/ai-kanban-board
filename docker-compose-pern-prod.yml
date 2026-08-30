@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: backend-nest/Dockerfile
+    image: ai-kanban-board-nest-vue-prod:latest
+    container_name: ai-kanban-board-prod
+    ports:
+      - "${APP_PORT:-5051}:5051"
+    environment:
+      NODE_ENV: production
+      PORT: 5051
+      FRONTEND_DIST_DIR: /app/frontend-dist
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      JWT_SECRET: ${JWT_SECRET:-replace-with-a-strong-production-secret}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:5051}
+      COOKIE_NAME: ${COOKIE_NAME:-kanban_token}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      COOKIE_SAME_SITE: ${COOKIE_SAME_SITE:-lax}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+    restart: unless-stopped

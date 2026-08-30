@@ -1,0 +1,50 @@
+services:
+  nuxt-web:
+    build:
+      context: ./nuxt-ai-kanban
+      dockerfile: Dockerfile
+    image: ai-kanban-board-nuxt:latest
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      REALTIME_PORT: 3001
+      NUXT_PUBLIC_REALTIME_URL: ${NUXT_PUBLIC_REALTIME_URL:-http://localhost:3001}
+      DATABASE_URL: ${DATABASE_URL}
+      NUXT_DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      NUXT_JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      NUXT_JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      COOKIE_NAME: ${COOKIE_NAME:-kanban_token}
+      NUXT_COOKIE_NAME: ${COOKIE_NAME:-kanban_token}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      NUXT_COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      COOKIE_SAME_SITE: ${COOKIE_SAME_SITE:-lax}
+      NUXT_COOKIE_SAME_SITE: ${COOKIE_SAME_SITE:-lax}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      NUXT_COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      PG_SSL_CA_PATH: ${PG_SSL_CA_PATH:-}
+      NODE_EXTRA_CA_CERTS: ${NODE_EXTRA_CA_CERTS:-}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      NUXT_AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      NUXT_GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      NUXT_GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      ZAI_API_KEY: ${ZAI_API_KEY:-}
+      NUXT_ZAI_API_KEY: ${ZAI_API_KEY:-}
+      ZAI_MODEL: ${ZAI_MODEL:-glm-4.5}
+      NUXT_ZAI_MODEL: ${ZAI_MODEL:-glm-4.5}
+      ZAI_BASE_URL: ${ZAI_BASE_URL:-https://api.z.ai/api/paas/v4}
+      NUXT_ZAI_BASE_URL: ${ZAI_BASE_URL:-https://api.z.ai/api/paas/v4}
+      ZAI_THINKING_TYPE: ${ZAI_THINKING_TYPE:-disabled}
+      NUXT_ZAI_THINKING_TYPE: ${ZAI_THINKING_TYPE:-disabled}
+      ZAI_TEMPERATURE: ${ZAI_TEMPERATURE:-0.6}
+      NUXT_ZAI_TEMPERATURE: ${ZAI_TEMPERATURE:-0.6}
+      ZAI_MAX_TOKENS: ${ZAI_MAX_TOKENS:-4096}
+      NUXT_ZAI_MAX_TOKENS: ${ZAI_MAX_TOKENS:-4096}
+    restart: unless-stopped

@@ -1,0 +1,17 @@
+.git
+.gitignore
+**/node_modules
+**/dist
+**/.vite
+**/coverage
+**/.DS_Store
+**/.env
+**/.env.*
+!.env.docker.example
+graphify-out/
+.playwright-mcp/
+.claude/
+backend/public/uploads/
+ca.pem
+frontend/AIKanbanBoard/.vite/
+frontend/AIKanbanBoard-vue/.vscode/
