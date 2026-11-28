@@ -15,7 +15,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
   const fillDemo = () =>
-    setForm({ email: "alex@timetoprogram.com", password: "Test@1234" });
+    setForm({ email: "alex@ai-kanban.com", password: "Test@1234" });
 
   const onSubmit = async (e) => {
     e.preventDefault();

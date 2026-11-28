@@ -2,7 +2,7 @@
 // Team, Boards) is populated. Idempotent: re-running wipes & recreates the
 // demo users (cascades to their boards/tasks/etc.) then reseeds.
 //
-//   Login:  alex@timetoprogram.com  /  Test@1234
+//   Login:  alex@ai-kanban.com  /  Test@1234
 //
 // Usage:  npm run db:seed   (from the backend/ folder)
 require("dotenv").config();
@@ -14,12 +14,12 @@ const DAY = 86400000;
 const COLUMNS = ["Todo", "In Progress", "Review", "Done"];
 
 const USERS = [
-  { key: "alex", name: "Alex Rivera", email: "alex@timetoprogram.com" },
-  { key: "maya", name: "Maya Chen", email: "maya@timetoprogram.com" },
-  { key: "diego", name: "Diego Santos", email: "diego@timetoprogram.com" },
-  { key: "priya", name: "Priya Nair", email: "priya@timetoprogram.com" },
-  { key: "sam", name: "Sam Okafor", email: "sam@timetoprogram.com" },
-  { key: "lena", name: "Lena Fischer", email: "lena@timetoprogram.com" },
+  { key: "alex", name: "Alex Rivera", email: "alex@ai-kanban.com" },
+  { key: "maya", name: "Maya Chen", email: "maya@ai-kanban.com" },
+  { key: "diego", name: "Diego Santos", email: "diego@ai-kanban.com" },
+  { key: "priya", name: "Priya Nair", email: "priya@ai-kanban.com" },
+  { key: "sam", name: "Sam Okafor", email: "sam@ai-kanban.com" },
+  { key: "lena", name: "Lena Fischer", email: "lena@ai-kanban.com" },
 ];
 
 const BOARDS = [
@@ -31,10 +31,18 @@ const BOARDS = [
     members: ["maya", "diego", "priya"],
     updatedDaysAgo: 0.3,
     tasks: [
-      "Define Q3 OKRs", "Prioritize feature backlog", "User interview synthesis",
-      "Pricing experiment plan", "Competitor analysis", "Roadmap review with leadership",
-      "Define success metrics", "Beta feedback triage", "Quarterly planning deck",
-      "Stakeholder alignment", "Feature flag rollout plan", "Update public roadmap",
+      "Define Q3 OKRs",
+      "Prioritize feature backlog",
+      "User interview synthesis",
+      "Pricing experiment plan",
+      "Competitor analysis",
+      "Roadmap review with leadership",
+      "Define success metrics",
+      "Beta feedback triage",
+      "Quarterly planning deck",
+      "Stakeholder alignment",
+      "Feature flag rollout plan",
+      "Update public roadmap",
     ],
   },
   {
@@ -45,9 +53,16 @@ const BOARDS = [
     members: ["sam", "lena"],
     updatedDaysAgo: 1.2,
     tasks: [
-      "App store listing copy", "Push notification setup", "Crash reporting integration",
-      "Onboarding screens", "TestFlight beta", "Performance profiling",
-      "Deep linking", "Release checklist", "Marketing screenshots", "App icon polish",
+      "App store listing copy",
+      "Push notification setup",
+      "Crash reporting integration",
+      "Onboarding screens",
+      "TestFlight beta",
+      "Performance profiling",
+      "Deep linking",
+      "Release checklist",
+      "Marketing screenshots",
+      "App icon polish",
     ],
   },
   {
@@ -58,8 +73,13 @@ const BOARDS = [
     members: ["lena", "diego"],
     updatedDaysAgo: 2.6,
     tasks: [
-      "Wireframe homepage", "Design hero section", "Implement responsive nav",
-      "Migrate blog content", "SEO audit", "Accessibility pass", "Lighthouse optimization",
+      "Wireframe homepage",
+      "Design hero section",
+      "Implement responsive nav",
+      "Migrate blog content",
+      "SEO audit",
+      "Accessibility pass",
+      "Lighthouse optimization",
     ],
   },
   {
@@ -70,8 +90,11 @@ const BOARDS = [
     members: ["diego", "priya"],
     updatedDaysAgo: 4,
     tasks: [
-      "Launch email sequence", "Social media calendar", "Webinar planning",
-      "Case study writeup", "Ad creative refresh",
+      "Launch email sequence",
+      "Social media calendar",
+      "Webinar planning",
+      "Case study writeup",
+      "Ad creative refresh",
     ],
   },
   {
@@ -82,8 +105,14 @@ const BOARDS = [
     members: ["lena", "maya"],
     updatedDaysAgo: 0.8,
     tasks: [
-      "Token naming audit", "Button component", "Form primitives", "Theme tokens",
-      "Icon set cleanup", "Documentation site", "Motion guidelines", "Contrast review",
+      "Token naming audit",
+      "Button component",
+      "Form primitives",
+      "Theme tokens",
+      "Icon set cleanup",
+      "Documentation site",
+      "Motion guidelines",
+      "Contrast review",
     ],
   },
   {
@@ -94,7 +123,10 @@ const BOARDS = [
     members: ["priya"],
     updatedDaysAgo: 6,
     tasks: [
-      "Welcome email flow", "In-app product tour", "Help center articles", "Onboarding checklist",
+      "Welcome email flow",
+      "In-app product tour",
+      "Help center articles",
+      "Onboarding checklist",
     ],
   },
   // Shared with Alex (owned by teammates) — powers "Shared with you" + Team
@@ -106,9 +138,16 @@ const BOARDS = [
     members: ["alex", "sam", "diego"],
     updatedDaysAgo: 1.8,
     tasks: [
-      "Refactor auth module", "Fix websocket reconnect", "Add rate limiting",
-      "Database index tuning", "API pagination", "Write integration tests",
-      "Upgrade to Node 22", "Cache layer for boards", "Wire Sentry alerts", "Clear review backlog",
+      "Refactor auth module",
+      "Fix websocket reconnect",
+      "Add rate limiting",
+      "Database index tuning",
+      "API pagination",
+      "Write integration tests",
+      "Upgrade to Node 22",
+      "Cache layer for boards",
+      "Wire Sentry alerts",
+      "Clear review backlog",
     ],
   },
   {
@@ -118,14 +157,45 @@ const BOARDS = [
     owner: "diego",
     members: ["alex", "priya"],
     updatedDaysAgo: 9,
-    tasks: ["Blog: AI in product management", "Newsletter #14", "Customer spotlight: Acme"],
+    tasks: [
+      "Blog: AI in product management",
+      "Newsletter #14",
+      "Customer spotlight: Acme",
+    ],
   },
 ];
 
 // Deterministic cycles → varied but reproducible data.
 const COL_CYCLE = [0, 1, 1, 2, 3, 0, 2, 3, 1, 3, 0, 1];
-const PRIO_CYCLE = ["medium", "high", "low", "urgent", "medium", "high", "low", "urgent"];
-const DUE_CYCLE = [-9, 2, null, 5, -2, 14, 1, null, 20, -4, 6, 9, 3, null, 12, -1, 7];
+const PRIO_CYCLE = [
+  "medium",
+  "high",
+  "low",
+  "urgent",
+  "medium",
+  "high",
+  "low",
+  "urgent",
+];
+const DUE_CYCLE = [
+  -9,
+  2,
+  null,
+  5,
+  -2,
+  14,
+  1,
+  null,
+  20,
+  -4,
+  6,
+  9,
+  3,
+  null,
+  12,
+  -1,
+  7,
+];
 
 const run = async () => {
   await withTransaction(async (c) => {
@@ -141,7 +211,7 @@ const run = async () => {
       const { rows } = await c.query(
         `INSERT INTO users (name, email, password_hash, created_at)
          VALUES ($1, $2, $3, now() - interval '60 days') RETURNING id`,
-        [u.name, u.email.toLowerCase(), hash]
+        [u.name, u.email.toLowerCase(), hash],
       );
       uid[u.key] = rows[0].id;
     }
@@ -156,7 +226,7 @@ const run = async () => {
       const { rows: br } = await c.query(
         `INSERT INTO boards (title, description, color, owner_id, created_at, updated_at)
          VALUES ($1, $2, $3, $4, now() - interval '45 days', $5) RETURNING id`,
-        [b.title, b.description, b.color, ownerId, updatedAt]
+        [b.title, b.description, b.color, ownerId, updatedAt],
       );
       const boardId = br[0].id;
 
@@ -171,7 +241,7 @@ const run = async () => {
         await c.query(
           `INSERT INTO board_members (board_id, user_id, role)
            VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`,
-          [boardId, uid[mk], role]
+          [boardId, uid[mk], role],
         );
       }
 
@@ -180,7 +250,7 @@ const run = async () => {
       for (let i = 0; i < COLUMNS.length; i++) {
         const { rows: cr } = await c.query(
           `INSERT INTO columns (board_id, title, position) VALUES ($1, $2, $3) RETURNING id`,
-          [boardId, COLUMNS[i], (i + 1) * 1000]
+          [boardId, COLUMNS[i], (i + 1) * 1000],
         );
         colIds.push(cr[0].id);
       }
@@ -193,8 +263,10 @@ const run = async () => {
         const colIdx = COL_CYCLE[i % COL_CYCLE.length];
         const priority = PRIO_CYCLE[(i + b.title.length) % PRIO_CYCLE.length];
         const offset = DUE_CYCLE[(i + b.tasks.length) % DUE_CYCLE.length];
-        const dueDate = offset === null ? null : new Date(Date.now() + offset * DAY);
-        const assigneeKey = i % 5 === 4 ? null : assignPool[i % assignPool.length];
+        const dueDate =
+          offset === null ? null : new Date(Date.now() + offset * DAY);
+        const assigneeKey =
+          i % 5 === 4 ? null : assignPool[i % assignPool.length];
         const assigneeId = assigneeKey ? uid[assigneeKey] : null;
 
         await c.query(
@@ -205,14 +277,16 @@ const run = async () => {
             boardId,
             colIds[colIdx],
             b.tasks[i],
-            i % 3 === 0 ? `${b.tasks[i]} — details and acceptance criteria.` : null,
+            i % 3 === 0
+              ? `${b.tasks[i]} — details and acceptance criteria.`
+              : null,
             priority,
             dueDate,
             assigneeId,
             (i + 1) * 1000,
             ownerId,
             updatedAt,
-          ]
+          ],
         );
         taskTotal += 1;
       }
@@ -221,14 +295,20 @@ const run = async () => {
       const ownerName = USERS.find((u) => u.key === b.owner).name;
       const acts = [
         { action: "board.created", message: `${ownerName} created the board` },
-        { action: "task.created", message: `${ownerName} added "${b.tasks[0]}"` },
-        { action: "task.moved", message: `${USERS.find((u) => u.key === memberKeys[1] || u.key === b.owner)?.name || ownerName} moved "${b.tasks[Math.min(3, b.tasks.length - 1)]}" to Done` },
+        {
+          action: "task.created",
+          message: `${ownerName} added "${b.tasks[0]}"`,
+        },
+        {
+          action: "task.moved",
+          message: `${USERS.find((u) => u.key === memberKeys[1] || u.key === b.owner)?.name || ownerName} moved "${b.tasks[Math.min(3, b.tasks.length - 1)]}" to Done`,
+        },
       ];
       for (let ai = 0; ai < acts.length; ai++) {
         await c.query(
           `INSERT INTO activities (board_id, user_id, action, message, created_at)
            VALUES ($1, $2, $3, $4, now() - ($5 || ' hours')::interval)`,
-          [boardId, ownerId, acts[ai].action, acts[ai].message, (ai + 1) * 7]
+          [boardId, ownerId, acts[ai].action, acts[ai].message, (ai + 1) * 7],
         );
       }
     }
@@ -236,8 +316,10 @@ const run = async () => {
     return taskTotal;
   }).then((taskTotal) => {
     console.log("✅ Demo workspace seeded.");
-    console.log(`   Users:  ${USERS.length}  ·  Boards: ${BOARDS.length}  ·  Tasks: ${taskTotal}`);
-    console.log("   Login:  alex@timetoprogram.com  /  Test@1234");
+    console.log(
+      `   Users:  ${USERS.length}  ·  Boards: ${BOARDS.length}  ·  Tasks: ${taskTotal}`,
+    );
+    console.log("   Login:  alex@ai-kanban.com  /  Test@1234");
     console.log("   (teammates share the same password)");
   });
 };

@@ -6,12 +6,12 @@ const DAY = 86400000;
 const COLUMNS = ['Todo', 'In Progress', 'Review', 'Done'];
 
 const USERS = [
-  { key: 'alex', name: 'Alex Rivera', email: 'alex@timetoprogram.com' },
-  { key: 'maya', name: 'Maya Chen', email: 'maya@timetoprogram.com' },
-  { key: 'diego', name: 'Diego Santos', email: 'diego@timetoprogram.com' },
-  { key: 'priya', name: 'Priya Nair', email: 'priya@timetoprogram.com' },
-  { key: 'sam', name: 'Sam Okafor', email: 'sam@timetoprogram.com' },
-  { key: 'lena', name: 'Lena Fischer', email: 'lena@timetoprogram.com' },
+  { key: 'alex', name: 'Alex Rivera', email: 'alex@ai-kanban.com' },
+  { key: 'maya', name: 'Maya Chen', email: 'maya@ai-kanban.com' },
+  { key: 'diego', name: 'Diego Santos', email: 'diego@ai-kanban.com' },
+  { key: 'priya', name: 'Priya Nair', email: 'priya@ai-kanban.com' },
+  { key: 'sam', name: 'Sam Okafor', email: 'sam@ai-kanban.com' },
+  { key: 'lena', name: 'Lena Fischer', email: 'lena@ai-kanban.com' },
 ];
 
 const BOARDS = [
@@ -319,7 +319,7 @@ async function main() {
     console.log(
       `   Users:  ${USERS.length}  ·  Boards: ${BOARDS.length}  ·  Tasks: ${taskTotal}`,
     );
-    console.log('   Login:  alex@timetoprogram.com  /  Test@1234');
+    console.log('   Login:  alex@ai-kanban.com  /  Test@1234');
     console.log('   (teammates share the same password)');
   } catch (err: unknown) {
     await queryRunner.rollbackTransaction();
