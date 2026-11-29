@@ -1,0 +1,46 @@
+# Resets the demo workspace (alex@ai-kanban.com / Test@1234) by re-running the
+# Express seed, which is idempotent: it deletes the demo users (cascading to
+# their boards/tasks/etc.) and recreates everything.
+#
+# Requires the DATABASE_URL repository secret (Neon, with sslmode=require).
+# Note: scheduled workflows only run on the default branch, and GitHub
+# disables them after 60 days of repo inactivity.
+name: Reset demo data
+
+on:
+  schedule:
+    # Every Monday at 03:00 UTC
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reset-demo-data
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Reset demo seed data
+        run: npm run db:seed
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
